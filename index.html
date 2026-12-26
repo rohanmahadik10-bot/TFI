@@ -620,7 +620,7 @@ dialog[open] .dlg{animation:dlgIn .45s var(--ease)}
         <div class="bar-sep">Typical domestic holiday</div>
         <div class="bar-row"><span>Andaman 6D*</span><div class="bar"><i style="--w:86%;background:var(--coral)"></i></div><em>₹60k+</em></div>
         <div class="bar-row"><span>Ladakh 6D*</span><div class="bar"><i style="--w:93%;background:var(--coral)"></i></div><em>₹65k+</em></div>
-        <p>*Typical peak-season package with flights. TFI international prices include flights, hotel, breakfast &amp; dinner, and tours.</p>
+        <p>*Typical peak-season package with flights. TFI international prices include flights, hotel, breakfast, and tours.</p>
       </div>
     </div>
   </div>
@@ -671,7 +671,7 @@ dialog[open] .dlg{animation:dlgIn .45s var(--ease)}
       </div>
     </div>
     <div class="rail" id="rail"></div>
-    <p class="budget-note">Includes return flights from Mumbai, hotel, breakfast &amp; dinner, and tours. Prices are starting prices per person on twin sharing and vary by date.</p>
+    <p class="budget-note">Includes return flights from Mumbai, hotel, breakfast, and tours. Prices are starting prices per person on twin sharing and vary by date.</p>
   </div>
 </section>
 
@@ -698,7 +698,7 @@ dialog[open] .dlg{animation:dlgIn .45s var(--ease)}
         <div>
           <h3 style="font-size:clamp(1.6rem,3vw,2.2rem)">Everything included. <span class="it" style="color:var(--saffron)">Really.</span></h3>
           <p>One transparent price. No surprise "local charges" on day three.</p>
-          <div class="inc-list"><span>Return flights</span><span>Airport transfers</span><span>Hotels</span><span>Guided sightseeing</span><span>Visa assistance</span><span>Breakfast &amp; dinner</span><span>Travel insurance</span></div>
+          <div class="inc-list"><span>Return flights</span><span>Airport transfers</span><span>Hotels</span><span>Guided sightseeing</span><span>Visa assistance</span><span>Breakfast</span><span>Travel insurance</span></div>
         </div>
       </div>
       <div class="b b2 rv" data-d="1">
@@ -1086,7 +1086,7 @@ $$("[data-jump]").forEach(a=>a.addEventListener("click",()=>selectTab(a.dataset.
 /* Budget rail */
 const rail=$("#rail");
 rail.innerHTML=BUDGET.map(t=>`<article class="ticket"><div class="ticket-top"><div><div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;color:var(--muted)">BOM → ${t.code}</div><div class="code">${t.code}</div></div><span class="tag">${t.tag}</span></div>
- <h3>${esc(t.name)}</h3><ul class="inc"><li>${t.dur}</li><li>Return flights from Mumbai</li><li>Hotel, breakfast &amp; dinner</li><li>Tours &amp; transfers</li></ul>
+ <h3>${esc(t.name)}</h3><ul class="inc"><li>${t.dur}</li><li>Return flights from Mumbai</li><li>Hotel, breakfast</li><li>Tours &amp; transfers</li></ul>
  <div class="perf"></div><div class="ticket-foot"><div class="price" style="font-size:1.55rem">₹${t.price}<small>per person</small></div><button class="btn ink" data-open="${t.id}">Itinerary</button></div></article>`).join("");
 $$("[data-rail]").forEach(b=>b.onclick=()=>rail.scrollBy({left:(rail.firstElementChild.offsetWidth+18)*+b.dataset.rail,behavior:"smooth"}));
 
@@ -1109,7 +1109,7 @@ function openTrip(id){
   const msg=`Hi Trips From India! I'm interested in *${t.name}* (${t.dur}, from ₹${t.price} per person). Please share available dates and details.`;
   openDlg(`<div class="dlg-head">${closeBtn}<span class="code" aria-hidden="true">${t.code}</span><span class="dur">${t.dur}${isB?" · Under ₹60k":""}</span><h3 id="dlgTitle">${esc(t.name)}</h3><p>${esc(t.cities||"Flights from Mumbai included")}</p></div>
    <div class="dlg-body"><h4>Day by day</h4><ol class="timeline">${t.days.map((d,i)=>`<li data-d="D${i+1}"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join("")}</ol>
-   <h4>Typically included</h4><div class="dlg-inc">${(t.r==="india"?["Hotels","Breakfast & dinner","Private cab","Sightseeing","Transfers"]:["Return flights","Hotels","Breakfast & dinner","Sightseeing","Transfers","Visa help","Insurance"]).map(x=>`<span>${x}</span>`).join("")}</div>
+   <h4>Typically included</h4><div class="dlg-inc">${(t.r==="india"?["Hotels","Breakfast","Private cab","Sightseeing","Transfers"]:["Return flights","Hotels","Breakfast","Sightseeing","Transfers","Visa help","Insurance"]).map(x=>`<span>${x}</span>`).join("")}</div>
    <p class="note">Itinerary is a guide and can be fully customised. Prices are per person on twin sharing; final quote depends on dates and availability.</p></div>
    <div class="dlg-foot"><div class="price">₹${t.price}<small>from · per person</small></div><a class="btn wa" href="#" data-wa="${esc(msg)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enquire</a></div>`,t.a||C.coral,t.b||C.pink);
 }
